@@ -1,0 +1,22 @@
+﻿using EventBooking.Domain.Common;
+using EventBooking.Domain.Enums;
+
+namespace EventBooking.Domain.Entities
+{
+    public class Booking : BaseEntity
+    {
+        public DateTime BookingDate { get; set; } = DateTime.UtcNow;
+        public DateTime? ExpiresAt { get; set; }
+        public int TotalAmount { get; set; }
+        public BookingStatus Status { get; set; } = BookingStatus.Pending;
+        public string? PaymentReference { get; set; }
+
+        public string UserId { get; set; } = string.Empty;
+        public ApplicationUser User { get; set; } = null!;
+
+        public int EventId { get; set; }
+        public Event Event { get; set; } = null!;
+
+        public ICollection<Ticket> Tickets { get; set; } = new List<Ticket>();
+    }
+}
