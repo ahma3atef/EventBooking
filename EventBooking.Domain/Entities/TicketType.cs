@@ -2,7 +2,7 @@
 
 namespace EventBooking.Domain.Entities
 {
-    public class TicketType : BaseEntity
+    public class TicketType : BaseEntity<int>
     {
         public string Name { get; set; } = string.Empty; // VIP, Regular, Early Bird, etc.
         public decimal Price { get; set; }

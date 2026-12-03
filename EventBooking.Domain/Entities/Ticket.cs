@@ -2,7 +2,7 @@
 
 namespace EventBooking.Domain.Entities
 {
-    public class Ticket : BaseEntity
+    public class Ticket : BaseEntity<int>
     {
         public string AttendeeName { get; set; } = string.Empty;
         public string TicketCode { get; set; } = Guid.NewGuid().ToString("N").ToUpper(); // Unique ticket code

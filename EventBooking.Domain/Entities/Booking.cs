@@ -3,7 +3,7 @@ using EventBooking.Domain.Enums;
 
 namespace EventBooking.Domain.Entities
 {
-    public class Booking : BaseEntity
+    public class Booking : BaseEntity<int>
     {
         public DateTime BookingDate { get; set; } = DateTime.UtcNow;
         public DateTime? ExpiresAt { get; set; }

@@ -4,14 +4,14 @@ using EventBooking.Domain.Common;
 
 namespace EventBooking.Application.Interfaces
 {
-    public interface IGenericRepository<T> where T : BaseEntity
+    public interface IGenericRepository<TEntity, TKey> where TEntity : BaseEntity<TKey>
     {
-        Task<T> GetById(int id);
-        Task<IReadOnlyList<T>> GetAll();
-        Task<IReadOnlyList<T>> Find(Expression<Func<T, bool>> predicate);
-        IQueryable<T> Query();
-        Task<T> Add(T entity);
-        Task Update(T entity);
-        Task Delete(T entity);
+        Task<TEntity> GetById(TKey id);
+        Task<IReadOnlyList<TEntity>> GetAll();
+        Task<IReadOnlyList<TEntity>> Find(Expression<Func<TEntity, bool>> predicate);
+        IQueryable<TEntity> Query();
+        Task<TEntity> Add(TEntity entity);
+        void Update(TEntity entity);
+        void Delete(TEntity entity);
     }
 }

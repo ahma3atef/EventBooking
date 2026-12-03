@@ -3,7 +3,7 @@ using EventBooking.Domain.Enums;
 
 namespace EventBooking.Domain.Entities
 {
-    public class Event : BaseEntity
+    public class Event : BaseEntity<int>
     {
         public string Title { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
