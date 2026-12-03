@@ -1,4 +1,6 @@
-﻿namespace EventBooking.Application.Interfaces
+﻿using EventBooking.Application.DTOs.Auth;
+
+namespace EventBooking.Application.Interfaces
 {
     public interface IAuthService
     {

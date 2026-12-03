@@ -1,7 +1,6 @@
-﻿
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
-namespace EventBooking.Application.Common
+namespace EventBooking.Application.DTOs.Auth
 {
     public class LoginDto
     {
