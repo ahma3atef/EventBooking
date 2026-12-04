@@ -5,7 +5,7 @@ namespace EventBooking.Application.Interfaces.Services
 {
     public interface ICategoryService
     {
-        Task<IEnumerable<CategoryDto>> GetAll();
+        Task<IReadOnlyList<CategoryDto>> GetAll();
         Task<CategoryDto> GetById(int categoryId);
         Task<CategoryDto> Add(CreateCategoryDto createCategoryDto);
         Task<CategoryDto> Update(int categoryId, UpdateCategoryDto updateCategoryDto);
