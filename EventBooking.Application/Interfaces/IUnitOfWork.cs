@@ -1,4 +1,5 @@
-﻿using EventBooking.Domain.Common;
+﻿using EventBooking.Application.Interfaces.Repositories;
+using EventBooking.Domain.Common;
 
 namespace EventBooking.Application.Interfaces
 {

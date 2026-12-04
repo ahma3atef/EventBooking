@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\EventBooking.Domain\EventBooking.Domain.csproj" />
+	  <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.25.0" />
   </ItemGroup>
 
   <PropertyGroup>

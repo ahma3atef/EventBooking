@@ -1,6 +1,6 @@
 ﻿using EventBooking.Application.DTOs.Auth;
 
-namespace EventBooking.Application.Interfaces
+namespace EventBooking.Application.Interfaces.Services
 {
     public interface IAuthService
     {

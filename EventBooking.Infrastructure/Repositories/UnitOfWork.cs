@@ -1,5 +1,6 @@
 ﻿
 using EventBooking.Application.Interfaces;
+using EventBooking.Application.Interfaces.Repositories;
 using EventBooking.Domain.Common;
 using EventBooking.Infrastructure.Data;
 using System.Collections.Concurrent;
