@@ -1,6 +1,264 @@
 @EventBooking.API_HostAddress = http://localhost:5012
+@ContentType = application/json
 
-GET {{EventBooking.API_HostAddress}}/weatherforecast/
+# GET {{EventBooking.API_HostAddress}}/weatherforecast/
+# Accept: application/json
+
+# ###
+
+
+# Register a new user
+# POST {{EventBooking.API_HostAddress}}/api/auth/register
+# Content-Type: {{ContentType}}
+
+# {
+#   "email": "organizer@test.com",
+#   "password": "Test123456",
+#   "fullName": "John Organizer",
+#   "role": "Organizer"
+# }
+
+## Register an Admin user
+# POST {{EventBooking.API_HostAddress}}/api/auth/register
+# Content-Type: {{ContentType}}
+
+# {
+#   "email": "admin@test.com",
+#   "password": "Admin123456",
+#   "fullName": "Admin User",
+#   "role": "Admin"
+# }
+
+## Register a regular user
+# POST {{EventBooking.API_HostAddress}}/api/auth/register
+# Content-Type: {{ContentType}}
+
+# {
+#   "email": "customer@test.com",
+#   "password": "Customer123456",
+#   "fullName": "John Customer",
+#   "role": "Customer"
+# }
+
+## Login - Organizer
+POST {{EventBooking.API_HostAddress}}/api/auth/login
+Content-Type: {{ContentType}}
+
+{
+  "email": "organizer@test.com",
+  "password": "Test123456"
+}
+
+### Login - Admin
+POST {{EventBooking.API_HostAddress}}/api/auth/login
+Content-Type: {{ContentType}}
+
+{
+  "email": "admin@test.com",
+  "password": "Admin123456"
+}
+
+### Login - Customer
+POST {{EventBooking.API_HostAddress}}/api/auth/login
+Content-Type: {{ContentType}}
+
+{
+  "email": "customer@test.com",
+  "password": "Customer123456"
+}
+
+
+### Get current user (requires token)
+GET {{EventBooking.API_HostAddress}}/api/auth/me
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+###
+
+# ========================================
+# CATEGORIES ENDPOINTS
+# ========================================
+
+### Get all categories
+GET {{EventBooking.API_HostAddress}}/api/categories
+Accept: {{ContentType}}
+
+### Get category by ID
+GET {{EventBooking.API_HostAddress}}/api/categories/1
+Accept: {{ContentType}}
+
+### Create category (Admin only)
+POST {{EventBooking.API_HostAddress}}/api/categories
+Content-Type: {{ContentType}}
+Authorization: Bearer YOUR_ADMIN_JWT_TOKEN
+
+{
+  "name": "Music Festival",
+  "description": "Live music events and festivals"
+}
+
+### Update category (Admin only)
+PUT {{EventBooking.API_HostAddress}}/api/categories/1
+Content-Type: {{ContentType}}
+Authorization: Bearer YOUR_ADMIN_JWT_TOKEN
+
+{
+  "name": "Music Concerts",
+  "description": "Updated description for music events"
+}
+
+### Delete category (Admin only)
+DELETE {{EventBooking.API_HostAddress}}/api/categories/1
+Authorization: Bearer YOUR_ADMIN_JWT_TOKEN
+
+###
+
+# ========================================
+# EVENTS ENDPOINTS
+# ========================================
+
+### Get all public events (with pagination and filters)
+GET {{EventBooking.API_HostAddress}}/api/events
+Accept: {{ContentType}}
+
+### Get public events with query parameters
+GET {{EventBooking.API_HostAddress}}/api/events?pageNumber=1&pageSize=10&searchQuery=concert
+Accept: {{ContentType}}
+
+### Get event by ID
+GET {{EventBooking.API_HostAddress}}/api/events/1
+Accept: {{ContentType}}
+
+### Get my events (Organizer/Admin only)
+GET {{EventBooking.API_HostAddress}}/api/events/my-events
+Accept: {{ContentType}}
+Authorization: Bearer YOUR_ORGANIZER_JWT_TOKEN
+
+### Create event (Organizer/Admin only)
+POST {{EventBooking.API_HostAddress}}/api/events
+Content-Type: {{ContentType}}
+Authorization: Bearer YOUR_ORGANIZER_JWT_TOKEN
+
+{
+  "title": "Annual Music Festival 2025",
+  "description": "Join us for an amazing music festival",
+  "startDateTime": "2025-06-15T18:00:00",
+  "endDateTime": "2025-06-15T23:00:00",
+  "location": "Central Park",
+  "categoryId": 1,
+  "organizerId": "user-id-here",
+  "eventImage": "https://example.com/image.jpg"
+}
+
+### Update event (Organizer/Admin only)
+PUT {{EventBooking.API_HostAddress}}/api/events/1
+Content-Type: {{ContentType}}
+Authorization: Bearer YOUR_ORGANIZER_JWT_TOKEN
+
+{
+  "title": "Updated Music Festival 2025",
+  "description": "Updated event description",
+  "startDateTime": "2025-06-15T18:00:00",
+  "endDateTime": "2025-06-15T23:00:00",
+  "location": "Central Park",
+  "categoryId": 1,
+  "eventImage": "https://example.com/updated-image.jpg"
+}
+
+### Delete event (Organizer/Admin only)
+DELETE {{EventBooking.API_HostAddress}}/api/events/1
+Authorization: Bearer YOUR_ORGANIZER_JWT_TOKEN
+
+###
+
+# ========================================
+# TICKET TYPES ENDPOINTS
+# ========================================
+
+### Get ticket types for an event
+GET {{EventBooking.API_HostAddress}}/api/events/1/tickets
+Accept: {{ContentType}}
+
+### Create ticket type for event (Organizer/Admin only)
+POST {{EventBooking.API_HostAddress}}/api/events/1/tickets
+Content-Type: {{ContentType}}
+Authorization: Bearer YOUR_ORGANIZER_JWT_TOKEN
+
+{
+  "name": "General Admission",
+  "description": "Regular ticket",
+  "price": 50.00,
+  "quantity": 100
+}
+
+### Update ticket type (Organizer/Admin only)
+PUT {{EventBooking.API_HostAddress}}/api/tickettypes/1
+Content-Type: {{ContentType}}
+Authorization: Bearer YOUR_ORGANIZER_JWT_TOKEN
+
+{
+  "name": "VIP Ticket",
+  "description": "Premium access ticket",
+  "price": 150.00,
+  "quantity": 50
+}
+
+### Delete ticket type (Organizer/Admin only)
+DELETE {{EventBooking.API_HostAddress}}/api/tickettypes/1
+Authorization: Bearer YOUR_ORGANIZER_JWT_TOKEN
+
+###
+
+# ========================================
+# BOOKINGS ENDPOINTS
+# ========================================
+
+### Create booking (Authenticated users only)
+POST {{EventBooking.API_HostAddress}}/api/bookings
+Content-Type: application/json
+Authorization: Bearer YOUR_CUSTOMER_JWT_TOKEN
+
+{
+  "eventId": 1,
+  "tickets": [
+    {
+      "ticketTypeId": 1,
+      "quantity": 2
+    }
+  ]
+}
+
+### Get my bookings (Authenticated users only)
+GET {{EventBooking.API_HostAddress}}/api/bookings/my-bookings
 Accept: application/json
+Authorization: Bearer YOUR_CUSTOMER_JWT_TOKEN
+
+### Get booking by ID
+GET {{EventBooking.API_HostAddress}}/api/bookings/1
+Accept: application/json
+Authorization: Bearer YOUR_CUSTOMER_JWT_TOKEN
+
+### Get event bookings (Admin only)
+GET {{EventBooking.API_HostAddress}}/api/bookings/event/1
+Accept: application/json
+Authorization: Bearer YOUR_ADMIN_JWT_TOKEN
+
+### Get all bookings (Admin only)
+GET {{EventBooking.API_HostAddress}}/api/bookings
+Accept: application/json
+Authorization: Bearer YOUR_ADMIN_JWT_TOKEN
+
+### Confirm booking (Complete payment)
+PUT {{EventBooking.API_HostAddress}}/api/bookings/1/confirm
+Content-Type: application/json
+Authorization: Bearer YOUR_CUSTOMER_JWT_TOKEN
+
+{
+  "paymentReference": "PAY-123456789"
+}
+
+### Cancel booking
+PUT {{EventBooking.API_HostAddress}}/api/bookings/1/cancel
+Accept: application/json
+Authorization: Bearer YOUR_CUSTOMER_JWT_TOKEN
 
 ###
