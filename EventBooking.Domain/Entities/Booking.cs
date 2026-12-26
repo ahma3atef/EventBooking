@@ -11,6 +11,13 @@ namespace EventBooking.Domain.Entities
         public BookingStatus Status { get; set; } = BookingStatus.Pending;
         public string? PaymentReference { get; set; }
 
+        // Payment Gateway fields
+        public string? PaymentIntentId { get; set; }
+        public string? PaymentStatus { get; set; }
+        public DateTime? PaymentConfirmedAt { get; set; }
+        public string? PaymentMethodId { get; set; }
+        public string? FailureReason { get; set; }
+
         public string UserId { get; set; } = string.Empty;
         public ApplicationUser User { get; set; } = null!;
 

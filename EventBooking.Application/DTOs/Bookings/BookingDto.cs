@@ -31,7 +31,7 @@ namespace EventBooking.Application.DTOs.Bookings
     {
         public int Id { get; set; }
         public int TicketTypeId { get; set; }
-        public string TicketTypeName { get; set; }
+        public string TicketTypeName { get; set; } 
         public int Price { get; set; }
         public string TicketNumber { get; set; }
         public DateTime IssuedAt { get; set; }

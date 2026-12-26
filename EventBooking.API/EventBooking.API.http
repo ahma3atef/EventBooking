@@ -262,3 +262,89 @@ Accept: application/json
 Authorization: Bearer YOUR_CUSTOMER_JWT_TOKEN
 
 ###
+
+# ========================================
+# PAYMENT ENDPOINTS (Stripe Integration)
+# ========================================
+
+### Create Payment Intent
+POST {{EventBooking.API_HostAddress}}/api/payments/create-intent/1
+Content-Type: {{ContentType}}
+Authorization: ******
+
+### Response:
+# {
+#   "success": true,
+#   "data": {
+#     "clientSecret": "pi_1Abc123_secret_xyz",
+#     "paymentIntentId": "pi_1Abc123",
+#     "amount": 10000,
+#     "currency": "usd",
+#     "bookingId": "1",
+#     "status": "requires_payment_method"
+#   }
+# }
+
+### Confirm Payment
+POST {{EventBooking.API_HostAddress}}/api/payments/confirm
+Content-Type: {{ContentType}}
+Authorization: ******
+
+{
+  "paymentIntentId": "pi_1Abc123"
+}
+
+### Response:
+# {
+#   "success": true,
+#   "data": {
+#     "bookingId": 1,
+#     "paymentIntentId": "pi_1Abc123",
+#     "status": "succeeded",
+#     "message": "Payment confirmed successfully",
+#     "isSuccessful": true,
+#     "confirmedAt": "2026-01-15T10:30:00Z"
+#   }
+# }
+
+### Process Refund
+POST {{EventBooking.API_HostAddress}}/api/payments/refund/1
+Content-Type: {{ContentType}}
+Authorization: ******
+
+### Response:
+# {
+#   "success": true,
+#   "data": {
+#     "bookingId": 1,
+#     "paymentIntentId": "pi_1Abc123",
+#     "refundAmount": 10000,
+#     "status": "succeeded",
+#     "reason": "booking_cancelled",
+#     "refundedAt": "2026-01-15T11:00:00Z"
+#   }
+# }
+
+### Get Payment Status
+GET {{EventBooking.API_HostAddress}}/api/payments/status/pi_1Abc123
+Authorization: ******
+
+### Response:
+# {
+#   "success": true,
+#   "data": {
+#     "paymentIntentId": "pi_1Abc123",
+#     "status": "succeeded",
+#     "amount": 10000,
+#     "currency": "usd",
+#     "createdAt": "2026-01-15T10:00:00Z",
+#     "failureReason": null
+#   }
+# }
+
+### Webhook (Stripe Signing)
+POST {{EventBooking.API_HostAddress}}/api/payments/webhook
+Content-Type: {{ContentType}}
+Stripe-Signature: t=1326853478,v1=6ffbb59b9c7ef1025c33586696f1db61470154392c65d8923f6fbcc92ab4f54e
+
+###
